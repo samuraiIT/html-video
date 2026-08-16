@@ -1034,6 +1034,37 @@
   .small-modal button.primary { background: var(--accent); color: var(--accent-fg);
     border-color: var(--accent); font-weight: 500; }
   .small-modal button.primary:hover { background: var(--accent-hover); }
+
+  /* Mobile is a focused authoring lane: keep chat and project actions usable,
+     while the pixel-accurate preview/text panels remain a desktop surface. */
+  @media (max-width: 700px) {
+    html, body, .app { width: 100%; max-width: 100%; overflow: hidden; }
+    .app { grid-template-rows: 56px minmax(0, 1fr); }
+    .toolbar { gap: 8px; padding: 0 10px; overflow-x: auto; scrollbar-width: none; }
+    .toolbar::-webkit-scrollbar { display: none; }
+    .toolbar .brand { padding-right: 8px; margin-right: 0; flex: 0 0 auto; }
+    .toolbar .brand h1, .toolbar .brand .v, .toolbar .sec-label,
+    .toolbar .template-switch, .toolbar .model-switch, .toolbar .toolbar-links {
+      display: none !important;
+    }
+    .toolbar .name-input { width: 132px; padding-inline: 4px; }
+    .toolbar .pick-btn { min-width: 0; max-width: 138px; }
+    .toolbar .grow { min-width: 0; }
+    .toolbar .export-btn { padding: 7px 10px; white-space: nowrap; }
+    .body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 100%; }
+    .sidebar, .right-pane, .text-pane { display: none !important; }
+    .chat-pane { grid-column: 1; border-right: 0; width: 100%; }
+    .chat-log { padding: 16px; }
+    .composer { margin: 10px; }
+    .empty-state { grid-column: 1; padding: 32px 20px; }
+    .modal-backdrop { padding: 12px; }
+    .small-modal .modal, .modal { min-width: 0; width: min(100%, 520px); max-width: 100%; }
+    .settings-modal .modal.settings { width: 100%; height: min(760px, 92vh); }
+    .settings-body { grid-template-columns: 1fr; }
+    .settings-nav { border-right: 0; border-bottom: 1px solid var(--border);
+      flex-direction: row; overflow-x: auto; }
+    .settings-panel { padding: 18px; }
+  }
 </style>
 </head>
 <body>
